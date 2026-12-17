@@ -15,7 +15,25 @@ while (true)
     }
 }
 
+int ilosc_prezentow = 0;
+Console.Write("Podaj ilość prezentów:\n" +
+    "(0-2) dla wysokości <=5, (0-4) dla wysokości <= 9, (0-6) dla wysokości <= 15: ");
+while (true)
+{
+    if (int.TryParse(Console.ReadLine(), out ilosc_prezentow) && ((wysokosc <= 5 && 0 <= ilosc_prezentow && 2 >= ilosc_prezentow) || (5 < wysokosc && wysokosc <= 9 && 0 <= ilosc_prezentow && 4 >= ilosc_prezentow) || (9 < wysokosc && wysokosc <= 15 && 0 <= ilosc_prezentow && 6 >= ilosc_prezentow)))
+    {
+        break;
+    }
+    else
+    {
+        Console.Write("Nieprawidłowa wartość. Podaj liczb odpowienią liczbę dla swojej wysokości:\n" +
+            "(0-2) dla wysokości <=5, (0-4) dla wysokości <= 9, (0-6) dla wysokości <= 15: ");
+    }
+}
+
+
 Console.WriteLine(new string(' ',wysokosc)+ " *");
+
 
 for (int i = 1; i <= wysokosc*2; )
 {
@@ -46,19 +64,75 @@ for (int i = 1; i <= wysokosc*2; )
 if (wysokosc <= 5)
 {
     Console.WriteLine(new string(' ', wysokosc) + "| |");
-    Console.WriteLine(new string(' ', wysokosc-4) + "[@]" + new string(' ', 1) + "|_|" + new string(' ', 1) + "[@]");
-    
+    if (ilosc_prezentow == 0)
+    {
+        Console.WriteLine(new string(' ', wysokosc) + "|_|");
+    }
+    else if (ilosc_prezentow == 1)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 3) + "[@]" + "|_|");
+    }
+    else if (ilosc_prezentow == 2)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 3) + "[@]" + "|_|" + "[@]");
+    }
 }
 else if ( wysokosc <=9)
 {
     Console.WriteLine(new string(' ', wysokosc) + "| |");
     Console.WriteLine(new string(' ', wysokosc) + "| |");
-    Console.WriteLine(new string(' ', wysokosc - 4) + "[@]" + new string(' ', 1) + "|_|" + new string(' ', 1) + "[@]");
+    if (ilosc_prezentow == 0)
+    {
+        Console.WriteLine(new string(' ', wysokosc) + "|_|");
+    }
+    else if (ilosc_prezentow == 1)
+    {
+        Console.WriteLine(new string(' ', wysokosc-3) + "[@]" + "|_|");
+    }
+    else if (ilosc_prezentow == 2)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 3) + "[@]" + "|_|" + "[@]");
+    }
+    else if (ilosc_prezentow == 3)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 6) + "[@]" + "[@]" + "|_|" + "[@]");
+    }
+    else if (ilosc_prezentow == 4)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 6) + "[@]" + "[@]" + "|_|" + "[@]" + "[@]");
+    }
 }
 else if (wysokosc <= 15)
 {
     Console.WriteLine(new string(' ', wysokosc) + "| |");
     Console.WriteLine(new string(' ', wysokosc) + "| |");
     Console.WriteLine(new string(' ', wysokosc) + "| |");
-    Console.WriteLine(new string(' ', wysokosc - 4) + "[@]" + new string(' ', 1) + "|_|" + new string(' ', 1) + "[@]");
+    if (ilosc_prezentow == 0)
+    {
+        Console.WriteLine(new string(' ', wysokosc) + "|_|");
+    }
+    else if (ilosc_prezentow == 1)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 3) + "[@]" + "|_|");
+    }
+    else if (ilosc_prezentow == 2)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 3) + "[@]" + "|_|" + "[@]");
+    }
+    else if (ilosc_prezentow == 3)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 6) + "[@]" + "[@]" + "|_|" + "[@]");
+    }
+    else if (ilosc_prezentow == 4)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 6) + "[@]" + "[@]" + "|_|" + "[@]" + "[@]");
+    }
+    else if (ilosc_prezentow == 5)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 9) + "[@]" + "[@]" + "[@]" + "|_|" + "[@]" + "[@]");
+    }
+    else if (ilosc_prezentow == 6)
+    {
+        Console.WriteLine(new string(' ', wysokosc - 9) + "[@]" + "[@]" + "[@]" + "|_|" + "[@]" + "[@]" + "[@]");
+    }
 }
