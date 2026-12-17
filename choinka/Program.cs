@@ -50,12 +50,12 @@ for (int i = 1; i <= wysokosc*2; )
         }
         else 
         {
-            char[] row_ozdoby = new char[j + 1 + i / 2 * 2  ];
+            List<char> row_ozdoby = new();
             for (int k =0; k< j + 1 + i / 2 * 2; k++)
             { 
-                row_ozdoby[k] = ozdoby[new Random().Next(0, ozdoby.Length)];
+                row_ozdoby.Add(ozdoby[new Random().Next(0, ozdoby.Length)]);
             }
-            Console.WriteLine(new string(' ', wysokosc - j - i/2) + '/' + new string(row_ozdoby) + "\\");
+            Console.WriteLine(new string(' ', wysokosc - j - i/2) + '/' + new string(row_ozdoby.ToArray()) + "\\");
         }
         i++;
     }
