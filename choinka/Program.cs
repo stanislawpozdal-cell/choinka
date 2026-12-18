@@ -11,7 +11,7 @@ while (true)
     }
     else
     {
-        Console.Write("Nieprawidłowa wartość. Podaj liczbę od 1 do 15: ");
+        Console.Write("Nieprawidłowa wartość. Podaj liczbę od 3 do 15: ");
     }
 }
 
