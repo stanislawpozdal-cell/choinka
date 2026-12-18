@@ -16,8 +16,11 @@ while (true)
 }
 
 int ilosc_prezentow = 0;
-Console.Write("Podaj ilość prezentów:\n" +
-    "(0-2) dla wysokości <=5, (0-4) dla wysokości <= 9, (0-6) dla wysokości <= 15: ");
+Console.Write(
+    "Podaj ilość prezentów:\n" +
+    "(0-2) dla wysokości <=5,\n" +
+    "(0-4) dla wysokości <= 9,\n" +
+    "(0-6) dla wysokości <= 15: ");
 while (true)
 {
     if (int.TryParse(Console.ReadLine(), out ilosc_prezentow) && ((wysokosc <= 5 && 0 <= ilosc_prezentow && 2 >= ilosc_prezentow) || (5 < wysokosc && wysokosc <= 9 && 0 <= ilosc_prezentow && 4 >= ilosc_prezentow) || (9 < wysokosc && wysokosc <= 15 && 0 <= ilosc_prezentow && 6 >= ilosc_prezentow)))
@@ -26,8 +29,11 @@ while (true)
     }
     else
     {
-        Console.Write("Nieprawidłowa wartość. Podaj liczb odpowienią liczbę dla swojej wysokości:\n" +
-            "(0-2) dla wysokości <=5, (0-4) dla wysokości <= 9, (0-6) dla wysokości <= 15: ");
+        Console.Write(
+            "Nieprawidłowa wartość. Podaj liczb odpowienią liczbę dla swojej wysokości:\n" +
+            "(0-2) dla wysokości <=5,\n" +
+            "(0-4) dla wysokości <= 9,\n" +
+            "(0-6) dla wysokości <= 15: ");
     }
 }
 
